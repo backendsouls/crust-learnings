@@ -86,16 +86,16 @@ unsafe fn array_push<T>(array: *mut Array<T>, item: T) {
 
 #[no_mangle]
 unsafe extern "C" fn main(argc: i32, argv: *mut *mut u8) -> i32 {
-    printf!(b"\n---------\n");
-    printf!(b"Arguments\n");
-    printf!(b"---------\n");
+    printf!("\n---------\n\0");
+    printf!(b"Arguments\n\0");
+    printf!(b"---------\n\0");
 
     for i in 0..argc {
-        printf!(b"%s\n", *argv.add(i as usize));
+        printf!(b"%s\n\0", *argv.add(i as usize));
     }
 
-    printf!(b"---------\n");
-    printf!(b"\n");
+    printf!(b"---------\n\0");
+    printf!(b"\n\0");
 
     let mut array: Array<i32> = Array::new();
     array_push(&mut array, 42);
@@ -104,15 +104,15 @@ unsafe extern "C" fn main(argc: i32, argv: *mut *mut u8) -> i32 {
     array_push(&mut array, 336);
 
     //    printf(b"array.count = %zu\n".as_ptr(), array.count);
-    printf!(b"------\n");
-    printf!(b"Arrays\n");
-    printf!(b"------\n");
+    printf!(b"------\n\0");
+    printf!(b"Arrays\n\0");
+    printf!(b"------\n\0");
 
     for i in 0..array.count {
         //printf!(b"%zu: %d\n", i, *array.items.add(i));
     }
 
-    printf!(b"------\n");
+    printf!(b"------\n\0");
 
     0
 }
